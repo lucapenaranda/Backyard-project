@@ -1,125 +1,126 @@
-const highlights = [
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
-        <circle cx="12" cy="9" r="2.5"/>
-      </svg>
-    ),
-    label: '5 Checkpoints',
-    desc: 'Balisage complet toutes les 5 km',
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M3 12h4l3-8 4 16 3-8h4"/>
-      </svg>
-    ),
-    label: '2 400 D+',
-    desc: 'Dénivelé positif cumulé',
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
-      </svg>
-    ),
-    label: '3 Ravitaillements',
-    desc: 'Nourriture, eau, soins à chaque poste',
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M17 8C8 10 5.9 16.17 3.82 19H2v-1c0-1 .3-2.5 1.5-3.5C6 13 8 13 10 10c1-1.5 2-3 7-2z"/>
-        <path d="M22 8s-3-2-5-1c-2 1-3 3-3 3s2 0 4 1c1.5.8 2.5 2 3 2"/>
-      </svg>
-    ),
-    label: 'Terrain forestier',
-    desc: 'Sentiers mixtes, racines, rochers',
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <circle cx="12" cy="12" r="10"/>
-        <path d="M12 6v6l4 2"/>
-      </svg>
-    ),
-    label: 'Barrière horaire',
-    desc: '10h pour le 50K, 6h pour le 25K',
-  },
-  {
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
-        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/>
-        <line x1="4" y1="22" x2="4" y2="15"/>
-      </svg>
-    ),
-    label: 'Forêt de Rambouillet',
-    desc: 'Yvelines, Île-de-France',
-  },
+const schedule = [
+  { time: '8h00',  label: 'Ouverture du village', desc: 'Accueil des coureurs, installation, remise des dossards.' },
+  { time: '9h00',  label: 'Briefing coureurs',     desc: 'Présentation du parcours, règles, questions.' },
+  { time: '10h00', label: 'Départ boucle 1',       desc: 'Top départ de la première heure.', start: true },
+  { time: '11h00', label: 'Boucle 2',              desc: '' },
+  { time: '12h00', label: 'Boucle 3',              desc: '' },
+  { time: '13h00', label: 'Boucle 4',              desc: '' },
+  { time: '14h00', label: 'Boucle 5',              desc: '' },
+  { time: '15h00', label: 'Boucle 6',              desc: '' },
+  { time: '16h00', label: 'Boucle 7',              desc: '' },
+  { time: '17h00', label: 'Boucle 8',              desc: '' },
+  { time: '18h00', label: 'Boucle 9',              desc: '' },
+  { time: '19h00', label: 'Boucle 10',             desc: '' },
+  { time: '20h00', label: '11ème boucle',          desc: 'Dernière boucle de gestion avant le sprint.' },
+  { time: '21h00', label: 'SPRINT FINAL',          desc: 'Tous les coureurs encore en course partent ensemble. Le premier qui franchit la ligne gagne.', final: true },
+]
+
+const theYard = [
+  { icon: '🍌', label: 'Alimentation', desc: 'Ravitaillement complet entre chaque boucle' },
+  { icon: '💧', label: 'Hydratation',  desc: 'Points eau permanents dans The Yard' },
+  { icon: '🧘', label: 'Récupération', desc: 'Zone repos, stretching, soins' },
+  { icon: '🧠', label: 'Stratégie',    desc: 'Ajuste ton allure heure après heure' },
+  { icon: '🤝', label: 'Communauté',   desc: 'Échanges entre coureurs entre chaque départ' },
 ]
 
 export default function Parcours() {
   return (
     <section id="parcours" className="bg-[#0d0d0d] py-24 lg:py-36">
       <div className="max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Header */}
-        <div className="reveal mb-12 lg:mb-16">
-          <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
-            — Le Parcours —
+
+        {/* The Yard */}
+        <div className="reveal mb-20">
+          <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+            — L'Expérience —
           </p>
-          <h2 className="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl uppercase leading-none text-white">
-            LE TERRAIN<br />
-            <span className="text-[#D4A017]">T'APPARTIENT</span>
+          <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white mb-6">
+            THE<br /><span className="text-[#D4A017]">YARD</span>
           </h2>
-        </div>
+          <p className="text-white/60 text-base lg:text-lg leading-relaxed max-w-2xl mb-12">
+            Le centre de la course. Tous les coureurs reviennent ici avant chaque départ.
+            L'ambiance monte heure après heure. Chaque départ devient un rituel.<br />
+            <strong className="text-white">La question reste toujours la même : est-ce que tu repars ?</strong>
+          </p>
 
-        {/* Map */}
-        <div className="reveal w-full aspect-[16/7] bg-[#1a1a1a] border border-white/10 relative overflow-hidden mb-16">
-          {/*
-            [IMAGE_PLACEHOLDER] Replace with your course map:
-            <img src="/images/map.jpg" alt="Carte du parcours Backyard" className="w-full h-full object-cover" />
-
-            OR embed Mapbox/Google Maps:
-            <iframe
-              src="https://www.google.com/maps/embed?..."
-              className="w-full h-full border-0"
-              allowFullScreen
-            />
-          */}
-          <div className="absolute inset-0 flex flex-col items-center justify-center text-white/20">
-            <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8">
-              <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/>
-              <line x1="8" y1="2" x2="8" y2="18"/>
-              <line x1="16" y1="6" x2="16" y2="22"/>
-            </svg>
-            <p className="mt-4 font-['Barlow_Condensed'] text-sm tracking-[0.3em] uppercase">Carte du parcours à intégrer</p>
-            <p className="mt-2 font-['Barlow_Condensed'] text-xs tracking-[0.2em] uppercase text-white/10">
-              [IMAGE_PLACEHOLDER] /images/map.jpg ou embed Mapbox
-            </p>
-          </div>
-          {/* Corner badge */}
-          <div className="absolute top-4 left-4 bg-[#D4A017] px-4 py-2">
-            <span className="font-['Barlow_Condensed'] font-bold text-xs tracking-[0.2em] text-black uppercase">Tracé GPX disponible</span>
-          </div>
-        </div>
-
-        {/* Highlights grid */}
-        <div className="grid grid-cols-2 lg:grid-cols-3 gap-px bg-white/5">
-          {highlights.map((h, i) => (
-            <div
-              key={i}
-              className="reveal bg-[#0d0d0d] p-6 lg:p-8 hover:bg-[#151515] transition-colors group"
-              style={{ transitionDelay: `${i * 0.08}s` }}
-            >
-              <div className="text-[#D4A017] mb-4 group-hover:scale-110 transition-transform inline-block">
-                {h.icon}
+          <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-white/5">
+            {theYard.map((item) => (
+              <div key={item.label} className="bg-[#0d0d0d] p-6 hover:bg-[#151515] transition-colors group">
+                <p className="text-3xl mb-3">{item.icon}</p>
+                <p className="font-['Montserrat'] font-bold text-lg text-white mb-1">{item.label}</p>
+                <p className="text-white/40 text-xs leading-relaxed">{item.desc}</p>
               </div>
-              <p className="font-['Barlow_Condensed'] font-bold text-xl text-white mb-1">{h.label}</p>
-              <p className="text-white/40 text-sm leading-relaxed">{h.desc}</p>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
+
+        {/* Programme */}
+        <div className="reveal">
+          <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+            — Programme —
+          </p>
+          <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white mb-12">
+            LE JOUR DE<br />
+            <span className="text-[#D4A017]">LA COURSE</span>
+          </h2>
+
+          {/* Timeline */}
+          <div className="relative">
+            {/* Vertical line */}
+            <div className="absolute left-[72px] lg:left-[88px] top-0 bottom-0 w-px bg-white/10" />
+
+            <div className="space-y-0">
+              {schedule.map((item, i) => (
+                <div
+                  key={i}
+                  className={`relative flex items-start gap-6 lg:gap-8 py-4 lg:py-5 px-2 ${
+                    item.final
+                      ? 'bg-[#D4A017]/10 border border-[#D4A017]/30 rounded-sm my-2'
+                      : item.start
+                      ? 'bg-white/5 rounded-sm'
+                      : 'hover:bg-white/5'
+                  } transition-colors`}
+                >
+                  {/* Time */}
+                  <div className="flex-shrink-0 w-16 lg:w-20 text-right pr-4">
+                    <span className={`font-['Bebas_Neue'] font-black text-base lg:text-lg leading-none ${
+                      item.final ? 'text-[#D4A017]' : item.start ? 'text-white' : 'text-white/40'
+                    }`}>
+                      {item.time}
+                    </span>
+                  </div>
+
+                  {/* Dot */}
+                  <div className={`flex-shrink-0 w-3 h-3 rounded-full mt-1 ring-2 ${
+                    item.final
+                      ? 'bg-[#D4A017] ring-[#D4A017]/40'
+                      : item.start
+                      ? 'bg-white ring-white/30'
+                      : 'bg-white/20 ring-transparent'
+                  }`} />
+
+                  {/* Label */}
+                  <div className="flex-1">
+                    <p className={`font-['Montserrat'] font-bold leading-none ${
+                      item.final
+                        ? 'text-[#D4A017] text-xl lg:text-2xl tracking-wide'
+                        : item.start
+                        ? 'text-white text-lg'
+                        : !item.desc
+                        ? 'text-white/30 text-base'
+                        : 'text-white text-base'
+                    }`}>
+                      {item.label}
+                    </p>
+                    {item.desc && (
+                      <p className="text-white/40 text-sm mt-1 leading-snug">{item.desc}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
       </div>
     </section>
   )

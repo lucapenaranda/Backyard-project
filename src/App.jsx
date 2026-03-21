@@ -7,7 +7,6 @@ import About from './components/About'
 import Categories from './components/Categories'
 import Parcours from './components/Parcours'
 import Registration from './components/Registration'
-import Sponsors from './components/Sponsors'
 import Gallery from './components/Gallery'
 import FAQ from './components/FAQ'
 import Footer from './components/Footer'
@@ -36,7 +35,6 @@ function App() {
       <Categories />
       <Parcours />
       <Registration />
-      <Sponsors />
       <Gallery />
       <FAQ />
       <Footer />

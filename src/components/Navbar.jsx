@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react'
 
 const navLinks = [
-  { label: 'ÉDITION', href: '#edition' },
-  { label: 'PARCOURS', href: '#parcours' },
-  { label: 'INSCRIPTIONS', href: '#inscriptions' },
+  { label: 'CONCEPT', href: '#concept' },
+  { label: 'FORMATS', href: '#formats' },
+  { label: 'PROGRAMME', href: '#parcours' },
   { label: 'GALERIE', href: '#galerie' },
   { label: 'FAQ', href: '#faq' },
 ]
@@ -27,11 +27,12 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-6 lg:px-10 flex items-center justify-between h-16 lg:h-20">
         {/* Logo */}
         <a href="#hero" className="flex items-center gap-3 group">
-          {/* [IMAGE_PLACEHOLDER] Replace with actual logo image: <img src="/images/logo.png" alt="Backyard" className="h-8" /> */}
+          {/* [IMAGE_PLACEHOLDER] Replace with actual logo image: <img src="/images/logo.png" alt="Back Yard Sprint" className="h-8" /> */}
           <span
-            className="font-['Barlow_Condensed'] font-black text-2xl lg:text-3xl tracking-widest uppercase text-white group-hover:text-[#D4A017] transition-colors"
+            className="font-['Bebas_Neue'] font-black text-2xl lg:text-3xl tracking-widest uppercase text-white group-hover:text-[#D4A017] transition-colors"
           >
             BACK<span className="text-[#D4A017]">YARD</span>
+            <span className="text-white text-lg ml-1">SPRINT</span>
           </span>
         </a>
 
@@ -41,7 +42,7 @@ export default function Navbar() {
             <li key={link.label}>
               <a
                 href={link.href}
-                className="font-['Barlow_Condensed'] font-semibold text-sm tracking-[0.2em] text-white/70 hover:text-white transition-colors uppercase"
+                className="font-['Montserrat'] font-semibold text-sm tracking-[0.2em] text-white/70 hover:text-white transition-colors uppercase"
               >
                 {link.label}
               </a>
@@ -53,7 +54,7 @@ export default function Navbar() {
         <div className="hidden lg:flex items-center gap-4">
           <a
             href="#inscriptions"
-            className="font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase bg-[#D4A017] text-black px-6 py-2.5 hover:bg-[#b8880f] transition-colors"
+            className="font-['Montserrat'] font-bold text-sm tracking-[0.2em] uppercase bg-[#D4A017] text-black px-6 py-2.5 hover:bg-[#b8880f] transition-colors"
           >
             S'INSCRIRE
           </a>
@@ -83,7 +84,7 @@ export default function Navbar() {
               <a
                 href={link.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-['Barlow_Condensed'] font-semibold text-lg tracking-[0.2em] text-white/80 hover:text-white uppercase block py-1"
+                className="font-['Montserrat'] font-semibold text-lg tracking-[0.2em] text-white/80 hover:text-white uppercase block py-1"
               >
                 {link.label}
               </a>
@@ -93,9 +94,9 @@ export default function Navbar() {
             <a
               href="#inscriptions"
               onClick={() => setMenuOpen(false)}
-              className="font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase bg-[#D4A017] text-black px-6 py-3 block text-center hover:bg-[#b8880f] transition-colors"
+              className="font-['Montserrat'] font-bold text-sm tracking-[0.2em] uppercase bg-[#D4A017] text-black px-6 py-3 block text-center hover:bg-[#b8880f] transition-colors"
             >
-              S'INSCRIRE
+              S'INSCRIRE À LA COURSE
             </a>
           </li>
         </ul>

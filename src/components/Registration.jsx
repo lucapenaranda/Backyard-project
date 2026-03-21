@@ -1,129 +1,109 @@
-const tiers = [
-  {
-    name: 'EARLY BIRD',
-    price: '35€',
-    until: 'Jusqu\'au 1er juin',
-    features: ['Accès à la course', 'Dossard personnalisé', 'Ravitaillements inclus', 'T-shirt finisher'],
-    cta: 'Je m\'inscris',
-    highlight: false,
-    available: true,
-  },
-  {
-    name: 'STANDARD',
-    price: '55€',
-    until: 'Jusqu\'au 1er sept.',
-    features: ['Accès à la course', 'Dossard personnalisé', 'Ravitaillements inclus', 'T-shirt finisher', 'Drop bag autorisé'],
-    cta: 'Je m\'inscris',
-    highlight: true,
-    available: true,
-  },
-  {
-    name: 'LAST MINUTE',
-    price: '75€',
-    until: 'Jusqu\'au 5 oct.',
-    features: ['Accès à la course', 'Dossard personnalisé', 'Ravitaillements inclus', 'T-shirt finisher', 'Drop bag autorisé', 'Parking réservé'],
-    cta: 'Je m\'inscris',
-    highlight: false,
-    available: false,
-  },
+const targets = [
+  { icon: '🏃', label: 'Coureurs route' },
+  { icon: '🏔️', label: 'Trailers' },
+  { icon: '⚡', label: 'Hybrides Hyrox / Cross training' },
+  { icon: '🧠', label: "Amateurs d'endurance mentale" },
+]
+
+const qualities = [
+  { icon: '♟️', label: 'La stratégie' },
+  { icon: '⏱️', label: "La gestion d'effort" },
+  { icon: '🔥', label: 'Le dépassement' },
 ]
 
 export default function Registration() {
   return (
     <section id="inscriptions" className="relative bg-[#111] py-24 lg:py-36 overflow-hidden noise">
-      {/* Background accent */}
       <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/5 via-transparent to-transparent pointer-events-none" />
 
       <div className="relative max-w-7xl mx-auto px-6 lg:px-10">
-        {/* Headline */}
-        <div className="reveal text-center mb-16 lg:mb-20">
-          <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
-            — Inscriptions —
-          </p>
-          <h2 className="font-['Barlow_Condensed'] font-black text-6xl lg:text-8xl xl:text-9xl uppercase leading-none text-white mb-4">
-            PRÊT·E ?
-          </h2>
-          <p className="text-white/50 text-lg max-w-md mx-auto">
-            Les places partent vite. La dernière édition a affiché complet en 3 semaines.
-          </p>
 
-          {/* Spots remaining */}
-          <div className="inline-flex items-center gap-3 mt-8 border border-[#D4A017]/30 bg-[#D4A017]/5 px-6 py-3">
-            <span className="block w-2 h-2 rounded-full bg-[#D4A017] animate-pulse" />
-            <span className="font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] text-[#D4A017] uppercase">
-              47 places restantes sur 350
-            </span>
+        {/* Pour Qui */}
+        <div className="reveal mb-20 lg:mb-28">
+          <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+            — Pour Qui —
+          </p>
+          <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white mb-10">
+            À QUI S'ADRESSE<br />
+            <span className="text-[#D4A017]">BACK YARD SPRINT ?</span>
+          </h2>
+
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20">
+            <div>
+              <p className="font-['Montserrat'] font-bold text-white text-xl tracking-wide mb-6 uppercase">
+                Tu cours déjà :
+              </p>
+              <div className="space-y-3">
+                {targets.map((t) => (
+                  <div key={t.label} className="flex items-center gap-4 py-3 border-b border-white/10">
+                    <span className="text-2xl">{t.icon}</span>
+                    <span className="font-['Montserrat'] font-medium text-lg text-white">{t.label}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <p className="font-['Montserrat'] font-bold text-white text-xl tracking-wide mb-6 uppercase">
+                Tu aimes :
+              </p>
+              <div className="space-y-3 mb-10">
+                {qualities.map((q) => (
+                  <div key={q.label} className="flex items-center gap-4 py-3 border-b border-white/10">
+                    <span className="text-2xl">{q.icon}</span>
+                    <span className="font-['Montserrat'] font-medium text-lg text-white">{q.label}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="bg-white/5 border border-white/10 p-6">
+                <p className="text-white/60 text-sm leading-relaxed">
+                  Back Yard Sprint est fait pour toi. Pas besoin d'être un ultra-runner.
+                  Il faut juste être prêt à <strong className="text-white">repartir à chaque heure.</strong>
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
-        {/* Pricing tiers */}
-        <div className="grid lg:grid-cols-3 gap-px bg-white/5 mb-12">
-          {tiers.map((tier, i) => (
-            <div
-              key={tier.name}
-              className={`reveal relative flex flex-col p-8 lg:p-10 ${
-                tier.highlight ? 'bg-[#D4A017]' : 'bg-[#111]'
-              }`}
-              style={{ transitionDelay: `${i * 0.1}s` }}
-            >
-              {tier.highlight && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2">
-                  <span className="font-['Barlow_Condensed'] font-bold text-[10px] tracking-[0.3em] bg-black text-white px-4 py-1 uppercase">
-                    POPULAIRE
-                  </span>
-                </div>
-              )}
+        {/* L'Événement CTA */}
+        <div className="reveal">
+          <div className="border border-[#D4A017]/30 bg-[#D4A017]/5 p-10 lg:p-16 text-center">
+            <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+              — L'Événement —
+            </p>
+            <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-8xl xl:text-9xl uppercase leading-none text-white mb-4">
+              BACK YARD<br />
+              <span className="text-[#D4A017]">SPRINT PARIS</span>
+            </h2>
 
-              <p className={`font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.3em] uppercase mb-4 ${
-                tier.highlight ? 'text-black/60' : 'text-[#D4A017]'
-              }`}>
-                {tier.name}
-              </p>
-              <p className={`font-['Barlow_Condensed'] font-black text-6xl lg:text-7xl leading-none mb-1 ${
-                tier.highlight ? 'text-black' : 'text-white'
-              }`}>
-                {tier.price}
-              </p>
-              <p className={`font-['Barlow_Condensed'] text-sm mb-8 ${
-                tier.highlight ? 'text-black/60' : 'text-white/40'
-              }`}>
-                {tier.until}
-              </p>
+            <div className="flex flex-wrap items-center justify-center gap-6 my-8 text-white/60">
+              <span className="font-['Montserrat'] font-medium text-xl">📍 Paris</span>
+              <span className="text-[#D4A017]">·</span>
+              <span className="font-['Montserrat'] font-medium text-xl">📅 19 Juillet 2026</span>
+            </div>
 
-              <ul className="space-y-3 mb-10 flex-1">
-                {tier.features.map((f) => (
-                  <li key={f} className={`flex items-center gap-3 text-sm ${
-                    tier.highlight ? 'text-black/80' : 'text-white/60'
-                  }`}>
-                    <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
-                      <path d="M1 5l4 4L13 1" stroke={tier.highlight ? '#000' : '#D4A017'} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                    </svg>
-                    {f}
-                  </li>
-                ))}
-              </ul>
+            {/* Spots remaining */}
+            <div className="inline-flex items-center gap-3 mb-10 border border-[#D4A017]/40 bg-[#D4A017]/10 px-6 py-3">
+              <span className="block w-2 h-2 rounded-full bg-[#D4A017] animate-pulse" />
+              <span className="font-['Montserrat'] font-bold text-sm tracking-[0.2em] text-[#D4A017] uppercase">
+                Places limitées
+              </span>
+            </div>
 
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <a
-                href={tier.available ? 'https://inscription.backyard.fr' : undefined}
-                className={`font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase px-8 py-4 text-center transition-all ${
-                  tier.available
-                    ? tier.highlight
-                      ? 'bg-black text-white hover:bg-[#1a1a1a]'
-                      : 'bg-[#D4A017] text-black hover:bg-[#b8880f]'
-                    : 'bg-white/10 text-white/30 cursor-not-allowed'
-                }`}
+                href="https://inscription.backyardsprint.fr"
+                className="font-['Montserrat'] font-bold text-lg tracking-[0.2em] uppercase bg-[#D4A017] text-black px-14 py-5 hover:bg-[#b8880f] transition-colors"
               >
-                {tier.available ? tier.cta : 'Bientôt disponible'}
+                JE RÉSERVE MON DOSSARD
               </a>
             </div>
-          ))}
+
+            <p className="text-white/25 text-xs mt-6 tracking-wide">
+              UNTIL THE LAST ONE RUNS
+            </p>
+          </div>
         </div>
 
-        {/* Note */}
-        <p className="reveal text-center text-white/30 text-xs tracking-wide">
-          * Tarifs valables pour le 25K. Des tarifs spécifiques s'appliquent pour le 10K et le 50K.{' '}
-          <a href="#faq" className="text-[#D4A017] hover:underline">Voir la FAQ</a>
-        </p>
       </div>
     </section>
   )

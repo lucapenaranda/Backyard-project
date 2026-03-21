@@ -1,14 +1,15 @@
 // [IMAGE_PLACEHOLDER] Replace placeholder cells with actual gallery images:
-// { src: '/images/gallery/photo-1.jpg', alt: 'Départ 2024', span: 'col-span-2 row-span-2' }
+// Ambiance suggérée : coureurs au départ, boucle marquée au sol, zone recovery, sprint final
+// Style : urbain, asphalte, noir / jaune / rouge
 
 const photos = [
-  { id: 1, alt: 'Départ course', span: 'col-span-2 row-span-2' },
-  { id: 2, alt: 'Coureur en forêt', span: '' },
-  { id: 3, alt: 'Vue aérienne parcours', span: '' },
-  { id: 4, alt: 'Ravitaillement', span: '' },
-  { id: 5, alt: 'Arrivée finisher', span: '' },
-  { id: 6, alt: 'Équipe bénévoles', span: '' },
-  { id: 7, alt: 'Podium', span: 'col-span-2' },
+  { id: 1, alt: 'Coureurs au départ', span: 'col-span-2 row-span-2' },
+  { id: 2, alt: 'The Yard – zone recovery', span: '' },
+  { id: 3, alt: 'Boucle marquée au sol', span: '' },
+  { id: 4, alt: 'Ambiance entre les boucles', span: '' },
+  { id: 5, alt: 'Sprint final', span: '' },
+  { id: 6, alt: 'Communauté de coureurs', span: '' },
+  { id: 7, alt: 'Ligne d\'arrivée', span: 'col-span-2' },
 ]
 
 export default function Gallery() {
@@ -18,25 +19,23 @@ export default function Gallery() {
         {/* Header */}
         <div className="reveal flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
           <div>
-            <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
-              — Galerie —
+            <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+              — L'Ambiance —
             </p>
-            <h2 className="font-['Barlow_Condensed'] font-black text-5xl lg:text-7xl uppercase leading-none text-white">
-              L'ÉDITION<br />
-              <span className="text-[#D4A017]">PRÉCÉDENTE</span>
+            <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white">
+              PLUS QU'UNE<br />
+              <span className="text-[#D4A017]">COURSE</span>
             </h2>
           </div>
-          <a
-            href="#galerie"
-            className="self-start lg:self-end font-['Barlow_Condensed'] font-bold text-sm tracking-[0.2em] uppercase border border-white/30 text-white px-8 py-3 hover:border-[#D4A017] hover:text-[#D4A017] transition-colors"
-          >
-            VOIR TOUTE LA GALERIE →
-          </a>
+          <p className="text-white/40 text-sm lg:text-base leading-relaxed max-w-xs">
+            Entre chaque boucle : récupération, nutrition, stratégie, communauté.
+            L'ambiance monte heure après heure.
+          </p>
         </div>
 
-        {/* Masonry-style grid */}
+        {/* Photo grid */}
         <div className="reveal grid grid-cols-2 lg:grid-cols-4 gap-2 auto-rows-[200px] lg:auto-rows-[220px]">
-          {photos.map((photo, i) => (
+          {photos.map((photo) => (
             <div
               key={photo.id}
               className={`relative bg-[#1a1a1a] overflow-hidden group cursor-pointer ${photo.span}`}
@@ -49,8 +48,6 @@ export default function Gallery() {
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
               */}
-
-              {/* Placeholder grid cell */}
               <div className="absolute inset-0 flex items-center justify-center">
                 <div className="text-center text-white/10">
                   <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8">
@@ -58,14 +55,12 @@ export default function Gallery() {
                     <circle cx="8.5" cy="8.5" r="1.5"/>
                     <path d="M21 15l-5-5L5 21"/>
                   </svg>
-                  <p className="mt-2 text-[9px] tracking-widest uppercase font-['Barlow_Condensed']">{photo.alt}</p>
+                  <p className="mt-2 text-[9px] tracking-widest uppercase font-['Montserrat']">{photo.alt}</p>
                 </div>
               </div>
-              {/* Diagonal stripe accent on hover */}
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/0 to-[#D4A017]/0 group-hover:from-[#D4A017]/10 group-hover:to-transparent transition-all duration-500" />
-              {/* Caption overlay */}
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent">
-                <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.2em] text-white uppercase">{photo.alt}</p>
+                <p className="font-['Montserrat'] font-medium text-xs tracking-[0.2em] text-white uppercase">{photo.alt}</p>
               </div>
             </div>
           ))}

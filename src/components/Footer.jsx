@@ -1,38 +1,20 @@
 const navLinks = [
-  { label: 'Édition', href: '#edition' },
-  { label: 'Parcours', href: '#parcours' },
+  { label: 'Le Concept', href: '#concept' },
+  { label: 'Les Formats', href: '#formats' },
+  { label: 'Programme', href: '#parcours' },
   { label: 'Inscriptions', href: '#inscriptions' },
-  { label: 'Galerie', href: '#galerie' },
   { label: 'FAQ', href: '#faq' },
 ]
 
 const socials = [
   {
     name: 'Instagram',
-    href: 'https://instagram.com/backyard.trail',
+    href: 'https://instagram.com/backyardsprint',
     icon: (
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
         <rect x="2" y="2" width="20" height="20" rx="5"/>
         <circle cx="12" cy="12" r="4"/>
         <circle cx="17.5" cy="6.5" r="0.5" fill="currentColor" stroke="none"/>
-      </svg>
-    ),
-  },
-  {
-    name: 'Strava',
-    href: 'https://strava.com',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M15.387 17.944l-2.089-4.116h-3.065L15.387 24l5.15-10.172h-3.065m-7.008-5.599l2.836 5.598h4.172L10.463 0l-7 13.828h4.172"/>
-      </svg>
-    ),
-  },
-  {
-    name: 'Facebook',
-    href: 'https://facebook.com',
-    icon: (
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
       </svg>
     ),
   },
@@ -46,19 +28,24 @@ export default function Footer() {
           {/* Brand */}
           <div className="col-span-2 lg:col-span-1">
             <a href="#hero" className="inline-block mb-4">
-              {/* [IMAGE_PLACEHOLDER] Replace with logo: <img src="/images/logo.png" alt="Backyard" className="h-8" /> */}
-              <span className="font-['Barlow_Condensed'] font-black text-3xl tracking-widest text-white">
+              {/* [IMAGE_PLACEHOLDER] Replace with logo: <img src="/images/logo.png" alt="Back Yard Sprint" className="h-8" /> */}
+              <span className="font-['Bebas_Neue'] font-black text-2xl lg:text-3xl tracking-widest text-white">
                 BACK<span className="text-[#D4A017]">YARD</span>
+                <span className="text-white text-lg ml-2">SPRINT</span>
               </span>
             </a>
             <p className="text-white/40 text-sm leading-relaxed max-w-[200px]">
-              Trail communautaire. Forêt de Rambouillet. Chaque octobre.
+              Back Yard Sprint Series.<br />
+              Paris · 19 juillet 2026.
+            </p>
+            <p className="text-white/20 text-xs mt-4 font-['Satisfy'] tracking-widest">
+              RUN THE HOUR.
             </p>
           </div>
 
           {/* Navigation */}
           <div>
-            <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
+            <p className="font-['Oswald'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
               Navigation
             </p>
             <ul className="space-y-3">
@@ -66,7 +53,7 @@ export default function Footer() {
                 <li key={l.label}>
                   <a
                     href={l.href}
-                    className="font-['Barlow_Condensed'] font-semibold text-sm text-white/60 hover:text-white transition-colors uppercase tracking-wide"
+                    className="font-['Montserrat'] font-medium text-sm text-white/60 hover:text-white transition-colors uppercase tracking-wide"
                   >
                     {l.label}
                   </a>
@@ -77,27 +64,44 @@ export default function Footer() {
 
           {/* Contact */}
           <div>
-            <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
+            <p className="font-['Oswald'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
               Contact
             </p>
             <a
-              href="mailto:contact@backyard.fr"
-              className="font-['Barlow_Condensed'] font-semibold text-sm text-[#D4A017] hover:text-white transition-colors block mb-3"
+              href="mailto:contact@backyardsprint.fr"
+              className="font-['Montserrat'] font-medium text-sm text-[#D4A017] hover:text-white transition-colors block mb-3"
             >
-              contact@backyard.fr
+              contact@backyardsprint.fr
             </a>
             <p className="text-white/40 text-xs leading-relaxed">
-              Forêt de Rambouillet<br />
-              Yvelines (78), France
+              Paris, France<br />
+              19 juillet 2026
             </p>
           </div>
 
-          {/* Social */}
+          {/* Newsletter + Social */}
           <div>
-            <p className="font-['Barlow_Condensed'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
-              Réseaux
+            <p className="font-['Oswald'] font-semibold text-xs tracking-[0.3em] text-white/40 uppercase mb-6">
+              Newsletter
             </p>
-            <div className="flex gap-4">
+            <p className="text-white/40 text-xs leading-relaxed mb-4">
+              Sois le premier informé des inscriptions et des actualités.
+            </p>
+            <form className="flex gap-2" onSubmit={(e) => e.preventDefault()}>
+              <input
+                type="email"
+                placeholder="ton@email.fr"
+                className="flex-1 bg-white/5 border border-white/20 text-white text-xs px-3 py-2.5 placeholder-white/30 focus:outline-none focus:border-[#D4A017] transition-colors font-['Montserrat']"
+              />
+              <button
+                type="submit"
+                className="bg-[#D4A017] text-black font-['Montserrat'] font-bold text-xs px-4 py-2.5 hover:bg-[#b8880f] transition-colors uppercase tracking-wide flex-shrink-0"
+              >
+                OK
+              </button>
+            </form>
+
+            <div className="flex gap-4 mt-6">
               {socials.map((s) => (
                 <a
                   key={s.name}
@@ -117,7 +121,7 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-white/25 text-xs">
-            © {new Date().getFullYear()} Backyard Trail. Tous droits réservés.
+            © {new Date().getFullYear()} Back Yard Sprint Series. Tous droits réservés.
           </p>
           <div className="flex gap-6">
             <a href="#" className="text-white/25 text-xs hover:text-white/60 transition-colors">

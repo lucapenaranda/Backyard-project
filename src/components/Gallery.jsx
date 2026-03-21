@@ -6,7 +6,7 @@ const photos = [
   { id: 1, alt: 'Coureurs au départ', span: 'col-span-2 row-span-2' },
   { id: 2, alt: 'The Yard – zone recovery', span: '' },
   { id: 3, alt: 'Boucle marquée au sol', span: '' },
-  { id: 4, alt: 'Ambiance entre les boucles', span: '' },
+  { id: 4, src: '/images/gallery/image1.jpeg', alt: 'Ravitaillement', span: '' },
   { id: 5, alt: 'Sprint final', span: '' },
   { id: 6, alt: 'Communauté de coureurs', span: '' },
   { id: 7, alt: 'Ligne d\'arrivée', span: 'col-span-2' },
@@ -40,24 +40,24 @@ export default function Gallery() {
               key={photo.id}
               className={`relative bg-[#1a1a1a] overflow-hidden group cursor-pointer ${photo.span}`}
             >
-              {/*
-                [IMAGE_PLACEHOLDER] Replace with actual image once available:
+              {photo.src ? (
                 <img
                   src={photo.src}
                   alt={photo.alt}
-                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                  className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-              */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="text-center text-white/10">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8">
-                    <rect x="3" y="3" width="18" height="18" rx="2"/>
-                    <circle cx="8.5" cy="8.5" r="1.5"/>
-                    <path d="M21 15l-5-5L5 21"/>
-                  </svg>
-                  <p className="mt-2 text-[9px] tracking-widest uppercase font-['Montserrat']">{photo.alt}</p>
+              ) : (
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <div className="text-center text-white/10">
+                    <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="0.8">
+                      <rect x="3" y="3" width="18" height="18" rx="2"/>
+                      <circle cx="8.5" cy="8.5" r="1.5"/>
+                      <path d="M21 15l-5-5L5 21"/>
+                    </svg>
+                    <p className="mt-2 text-[9px] tracking-widest uppercase font-['Montserrat']">{photo.alt}</p>
+                  </div>
                 </div>
-              </div>
+              )}
               <div className="absolute inset-0 bg-gradient-to-br from-[#D4A017]/0 to-[#D4A017]/0 group-hover:from-[#D4A017]/10 group-hover:to-transparent transition-all duration-500" />
               <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300 bg-gradient-to-t from-black/80 to-transparent">
                 <p className="font-['Montserrat'] font-medium text-xs tracking-[0.2em] text-white uppercase">{photo.alt}</p>

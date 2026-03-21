@@ -53,11 +53,19 @@ export default function About() {
 
           {/* Mechanic column */}
           <div className="reveal-right">
-            {/* Slogan block */}
-            <div className="mb-10 bg-[#D4A017]/10 border border-[#D4A017]/30 p-8">
-              <p className="font-['Bebas_Neue'] font-black text-4xl lg:text-5xl text-[#D4A017] uppercase leading-none">
-                ONE LOOP.<br />EVERY HOUR.
-              </p>
+            {/* Finish line image with slogan overlay */}
+            <div className="relative mb-10 overflow-hidden h-48 lg:h-56">
+              <img
+                src="/images/gallery/image2.jpeg"
+                alt="Ligne d'arrivée"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-black/50" />
+              <div className="absolute inset-0 flex items-end p-8">
+                <p className="font-['Bebas_Neue'] font-black text-4xl lg:text-5xl text-[#D4A017] uppercase leading-none">
+                  ONE LOOP.<br />EVERY HOUR.
+                </p>
+              </div>
             </div>
 
             {/* Visual mechanic */}

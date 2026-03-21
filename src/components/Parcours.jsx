@@ -30,17 +30,29 @@ export default function Parcours() {
 
         {/* The Yard */}
         <div className="reveal mb-20">
-          <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
-            — L'Expérience —
-          </p>
-          <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white mb-6">
-            THE<br /><span className="text-[#D4A017]">YARD</span>
-          </h2>
-          <p className="text-white/60 text-base lg:text-lg leading-relaxed max-w-2xl mb-12">
-            Le centre de la course. Tous les coureurs reviennent ici avant chaque départ.
-            L'ambiance monte heure après heure. Chaque départ devient un rituel.<br />
-            <strong className="text-white">La question reste toujours la même : est-ce que tu repars ?</strong>
-          </p>
+          <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-12">
+            <div>
+              <p className="font-['Oswald'] font-semibold text-xs tracking-[0.35em] text-[#D4A017] uppercase mb-4">
+                — L'Expérience —
+              </p>
+              <h2 className="font-['Bebas_Neue'] font-black text-5xl lg:text-7xl uppercase leading-none text-white mb-6">
+                THE<br /><span className="text-[#D4A017]">YARD</span>
+              </h2>
+              <p className="text-white/60 text-base lg:text-lg leading-relaxed">
+                Le centre de la course. Tous les coureurs reviennent ici avant chaque départ.
+                L'ambiance monte heure après heure. Chaque départ devient un rituel.<br />
+                <strong className="text-white">La question reste toujours la même : est-ce que tu repars ?</strong>
+              </p>
+            </div>
+            <div className="relative h-64 lg:h-80 overflow-hidden">
+              <img
+                src="/images/gallery/image3.jpeg"
+                alt="Coureurs dans le parcours"
+                className="absolute inset-0 w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+            </div>
+          </div>
 
           <div className="grid grid-cols-2 lg:grid-cols-5 gap-px bg-white/5">
             {theYard.map((item) => (
